@@ -1,0 +1,44 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: sami-note-finalize-meeting-session
+spec:
+  schedule: "0 8-20 * * *"
+  suspend: false
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 180
+  successfulJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          tolerations:
+            - key: group
+              operator: Equal
+              value: cronjobs
+              effect: NoExecute
+          nodeSelector:
+            cloud.google.com/gke-nodepool: cronjobs
+          automountServiceAccountToken: false
+          containers:
+            - name: #CONTAINER_NAME#
+              image: gcr.io/#GOOGLE_PROJECT_ID#/#CIRCLE_PROJECT_REPONAME#:$(git log -n 1 --pretty=format:"%H")
+              imagePullPolicy: Always
+              command: ["/bin/sh", "-c", "npm run file-return-processor"]
+              securityContext:
+                readOnlyRootFilesystem: false
+                allowPrivilegeEscalation: false
+              resources:
+                requests:
+                  cpu: "0.25"
+                  memory: "250Mi"
+                limits:
+                  cpu: "0.5"
+                  memory: "500Mi"
+              envFrom:
+                - configMapRef:
+                    name: #CIRCLE_PROJECT_REPONAME#-config
+                - secretRef:
+                    name: #CIRCLE_PROJECT_REPONAME#-secret
+          restartPolicy: Never

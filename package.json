@@ -1,0 +1,16 @@
+{
+  "name": "sami-notes-jobs",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "finalize-meeting-session": "node src/FinalizeMeetingSession.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@oisamitech/sami-broker": "^3.0.9",
+    "mongoose": "^8.18.1"
+  }
+}
