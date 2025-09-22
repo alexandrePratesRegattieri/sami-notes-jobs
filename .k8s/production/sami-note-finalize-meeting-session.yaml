@@ -3,7 +3,7 @@ kind: CronJob
 metadata:
   name: sami-note-finalize-meeting-session
 spec:
-  schedule: "0 8-20 * * *"
+  schedule: "*/15 8-20 * * *"
   suspend: false
   concurrencyPolicy: Forbid
   startingDeadlineSeconds: 180
